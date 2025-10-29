@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Income Expense Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="app-header">
+      <h1>Income & Expense Calculator</h1>
+      <div class="balance-card">
+        <div class="card">
+          <div class="label">Total Income</div>
+          <div id="total-income" class="amount">₹0.00</div>
+        </div>
+        <div class="card">
+          <div class="label">Total Expense</div>
+          <div id="total-expense" class="amount">₹0.00</div>
+        </div>
+        <div class="card">
+          <div class="label">Balance</div>
+          <div id="net-balance" class="amount">₹0.00</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="entry-section">
+      <!-- Form to create / update an entry -->
+      <form id="entry-form" class="entry-form" autocomplete="off">
+        <div class="field">
+          <label for="description">Description</label>
+          <input id="description" type="text" placeholder="e.g., Salary, Groceries" required>
+        </div>
+
+        <div class="field">
+          <label for="category">Category</label>
+          <input id="category" type="text" placeholder="e.g., Food, Rent" />
+        </div>
+
+        <div class="row">
+          <div class="field" style="flex:1">
+            <label for="amount">Amount</label>
+            <input id="amount" type="number" step="0.01" placeholder="0.00" required>
+          </div>
+
+          <div class="field" style="width:160px">
+            <label for="date">Date</label>
+            <input id="date" type="date">
+          </div>
+        </div>
+
+        <div class="field radio-row">
+          <label>Type</label>
+          <label><input type="radio" name="type" value="income" checked> Income</label>
+          <label><input type="radio" name="type" value="expense"> Expense</label>
+        </div>
+
+        <div class="controls">
+          <button type="submit" id="add-btn">Add Entry</button>
+          <button type="button" id="reset-btn" class="muted">Reset Fields</button>
+          <button type="button" id="export-btn" class="muted">Export CSV</button>
+        </div>
+      </form>
+
+      <!-- Filters and quick actions -->
+      <aside class="filters panel">
+        <input id="search" type="text" placeholder="Search description or category" />
+
+        <div class="filter-row">
+          <label><input type="radio" name="filter" value="all" checked> All</label>
+          <label><input type="radio" name="filter" value="income"> Income</label>
+          <label><input type="radio" name="filter" value="expense"> Expense</label>
+        </div>
+
+        <div style="margin-top:10px">
+          <button id="clear-btn" class="muted">Clear All Entries</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Entries list (dynamically generated) -->
+    <ul id="entries-list" class="entries-list" aria-live="polite"></ul>
+
+    <!-- Charts area -->
+    <section class="charts">
+      <div class="chart-card">
+        <div class="small">Income vs Expense</div>
+        <canvas id="barChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="small">Expense by Category</div>
+        <canvas id="pieChart"></canvas>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Built with HTML, CSS & JavaScript • Data saved locally in your browser</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
